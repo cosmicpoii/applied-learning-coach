@@ -1,7 +1,7 @@
 interface:
   display_name: Applied Learning Coach
-  short_description: 从源码精读、费曼复述到独立解题，结合 Obsidian 安排复习
-  default_prompt: 用 $applied-learning-coach 带我接着上次的进度学，先讲清原理，再让我独立推演一个新例子。
+  short_description: 沿用原材料，检查自写笔记、关联知识图谱并追踪学习进度与复习
+  default_prompt: 用 $applied-learning-coach 按原材料定位下一步，笔记我自己写。
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:
