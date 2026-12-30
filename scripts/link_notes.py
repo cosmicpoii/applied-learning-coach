@@ -1,13 +1,12 @@
 """Preview matching Obsidian notes. Write only a new, verified index on --apply."""
 import argparse
 import json
-import re
 from pathlib import Path
 
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--vault', type=Path)
-p.add_argument('--project')
-p.add_argument('--lecture')
+p.add_argument('--project', required=True, help='Existing project note relative to the vault')
+p.add_argument('--lecture', required=True, help='Existing study note relative to the vault')
 p.add_argument('--apply', action='store_true')
 a = p.parse_args()
 if a.vault:
@@ -22,13 +21,14 @@ pairs = []
 for root in set(roots):
     if not (root / '.obsidian').is_dir():
         continue
-    notes = [f for f in root.rglob('*.md') if f.is_file() and f.resolve() == f
-             and not any(s.startswith('.') for s in f.relative_to(root).parts)]
-    def match(name, given):
-        return [f for f in notes if (f.relative_to(root).as_posix() == given if given
-                else re.sub(r'[ _-]', '', f.stem.casefold()) == name)]
-    projects = match('ordertracker', a.project)
-    lectures = match('lecture1', a.lecture)
+    def select(relative):
+        path = Path(relative)
+        if path.is_absolute() or any(part.startswith('.') for part in path.parts):
+            return []
+        f = root / path
+        return [f] if f.suffix.lower() == '.md' and f.is_file() and f.resolve() == f else []
+    projects = select(a.project)
+    lectures = select(a.lecture)
     if projects or lectures:
         print(root, '项目', [str(f.relative_to(root)) for f in projects],
               '课程', [str(f.relative_to(root)) for f in lectures])
