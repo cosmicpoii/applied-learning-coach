@@ -2,48 +2,49 @@
 
 [English guide](GUIDE.en.md) · [中文说明](#中文说明)
 
-A Codex skill for guided study across software projects and courses. It helps you trace real examples, explain the reasoning yourself, and test what you can do independently. With a writable Obsidian vault, each completed lesson gets a linked note, a progress update and a review date.
+A Codex skill for people who write their own notes. Keep using the book, slides, HTML lesson, problem set or repository you already chose. The coach checks your reasoning, connects your notes in Obsidian and tracks progress and spaced review.
 
-## Quick start
+## Start with your own materials
 
-Clone the skill once in a terminal with Git installed.
+Install once with Git. Open a new Codex conversation with access to your materials and, for note updates, a writable vault.
 
 ```sh
 mkdir -p "$HOME/.agents/skills"
 git clone https://github.com/cosmicpoii/applied-learning-coach.git "$HOME/.agents/skills/applied-learning-coach"
 ```
 
-Open a Codex session with access to your project and vault. Replace the example paths with your own. Use your preferred teaching language.
-
-> $applied-learning-coach Teach me in English. Use my vault at /path/to/vault. Connect Projects/Store.md and Lessons/Checkout.md. Walk me through one checkout request, then ask me to predict what happens if payment fails.
-
-| Study goal | Try this |
-| --- | --- |
-| Frontend | Trace the state changes when a user filters a product list. |
-| Algorithms | Ask me to solve a graph problem without hints, then test one edge case. |
-| Machine learning | Use my slides to explain data leakage and give me a new dataset to diagnose. |
-| Design review | Change one requirement and ask me to defend a new design. |
-
-## What gets saved
-
-After a section, the coach writes a self-contained note with reasoning, a worked example, links to relevant prior notes and retrieval questions. It updates the index and review log in the same session. A finished explanation stays unverified until you demonstrate understanding. Follow-up answers update the existing lesson.
-
-The coach needs local write access and an active session. It does not run a background scheduler. The optional Python helper only creates an initial index. Keep personal notes outside this repository. See the [English guide](GUIDE.en.md) for setup, review rules and troubleshooting.
-
-## 中文说明
-
-这是一款适用于不同项目和课程的 Codex 学习教练。首次安装使用上方命令。如果已经通过 Git 安装，在终端执行下方命令更新。
+Already installed from GitHub? Update the existing copy with the command below. Keep the current vault and index.
 
 ```sh
 git -C "$HOME/.agents/skills/applied-learning-coach" pull --ff-only
 ```
 
-在能读写笔记库的 Codex 会话中指定你的项目和课程。已有学习索引时，直接从上次的进度继续。
+> $applied-learning-coach My primary source is the statistics course PDF. I finished reading section 2. My notes are in Courses/Statistics.md. Check my claims against that section and connect related concepts.
 
-> $applied-learning-coach 接着上次的进度，带我读一次请求的完整执行过程。先解释关键设计，再让我独立预测异常情况。
+| Request | Default behavior |
+| --- | --- |
+| Continue studying | Locate the next verified passage in the existing source, give one reading goal and wait. |
+| Check my notes | Explain consequential errors or omissions in chat. You make the corrections. |
+| Link this section | Link existing phrases to verified concepts without changing visible wording. |
+| Review my progress | Track reading, note writing and independent recall separately. Schedule review from actual performance. |
 
-每讲完一小节，教练会整理原理、具体例子、易错点和自测题，用双链关联已有概念，并更新学习索引和复习计划。没做过独立练习的内容会标为待验证。日后补答会更新同一节，保留原笔记、个人批注和卡片。无法写入时会明确说明。关闭会话后不会后台运行。
+The coach does not produce parallel lessons, extra reading lists or rewritten notes by default. Prior AI drafts stay untouched. Local writes require an active session with access to the vault. Say “chat only” to skip them. See the [English guide](GUIDE.en.md) for examples and setup.
+
+## 中文说明
+
+沿用你选择的材料和原章节顺序。你负责阅读和写笔记，教练负责检查理解、关联已有知识点、记录进度和安排复习。上方第一组命令用于首次安装，第二组用于更新已有副本。更新后沿用原笔记库，无需重新初始化。
+
+> $applied-learning-coach 以我的课程 HTML 为主，继续上次的位置。
+
+教练只定位到原材料中的下一处，给出一个阅读目标后等待。它不会自行开新课、生成另一份讲义或把旧的 AI 笔记视为已学进度。
+
+> $applied-learning-coach 我写完第 3 节了，按上一节的方式整理到关系图谱。
+
+教练会在对话里指出需要你自己修正的问题，给原文已有短语加双链，保留显示文字、标题、图片、代码和横滑卡片。优先复用已有概念页。只有明确要求建节点或指定沿用已核实的独立节点模式时，才建仅含名称和来源链接的节点。
+
+记录分为已读、已写笔记、独立验收三项。读完或写完不等于通过验收。复习日期随实际表现调整。不同课程分别记录，未授权写入时只在对话中反馈。关闭会话后无后台任务。
 
 ## Acknowledgments
 
 The teaching approach draws inspiration from [Learn with Feynman](https://github.com/lemonbombfall/learn-with-feynman), [Learn Codebase](https://github.com/ktaletsk/learn-codebase), [Socratic Tutor](https://github.com/asmamest/socratic-tutor) and [Agent Tutor](https://github.com/Mohamed-El-Sharqawy/agent-tutor).
+
